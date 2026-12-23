@@ -4,6 +4,7 @@
   const $ = id => document.getElementById(id);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const isIos = () => root.dataset.platform === 'ios';
+  const forward = root.dir === 'rtl' ? -1 : 1; // Arabic and Urdu run right to left, and so does the phone.
 
   // ---- Spring ------------------------------------------------------------
   // Used where a value must be grabbed or redirected mid-flight and keep its speed.
@@ -136,7 +137,7 @@
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => selectTab(tab));
     tab.addEventListener('keydown', event => {
-      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+      const next = { ArrowRight: i + forward, ArrowLeft: i - forward, Home: 0, End: tabs.length - 1 }[event.key];
       if (next === undefined) return;
       event.preventDefault();
       const target = tabs[(next + tabs.length) % tabs.length];
@@ -254,15 +255,32 @@
   // ---- Copy the address ---------------------------------------------------
   const copy = $('copy');
   if (copy && navigator.clipboard) {
+    const { copied, failed } = copy.dataset, idle = copy.textContent;
     let reset = 0;
     copy.hidden = false;
     copy.addEventListener('click', async () => {
-      const label = await navigator.clipboard.writeText(copy.previousElementSibling.textContent).then(() => 'Copied', () => 'Couldn’t copy');
-      copy.textContent = label;
+      copy.textContent = await navigator.clipboard.writeText(copy.previousElementSibling.textContent).then(() => copied, () => failed);
       clearTimeout(reset);
-      reset = setTimeout(() => { copy.textContent = 'Copy address'; }, 2500);
+      reset = setTimeout(() => { copy.textContent = idle; }, 2500);
     });
   }
+
+  // ---- Language menu ------------------------------------------------------
+  // The links work on their own. This remembers the choice for the plain address, and closes the menu.
+  const lang = $('lang');
+  lang.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    try { localStorage.setItem('language', link.pathname.slice(1)); } catch { /* The plain address keeps following the device. */ }
+    link.hash = location.hash;
+  });
+  document.addEventListener('pointerdown', event => { if (!lang.contains(event.target)) lang.open = false; });
+  lang.addEventListener('focusout', event => { if (event.relatedTarget && !lang.contains(event.relatedTarget)) lang.open = false; });
+  lang.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !lang.open) return;
+    lang.open = false;
+    lang.firstElementChild.focus();
+  });
 
   // ---- Clock and theme ----------------------------------------------------
   const tick = () => {
@@ -274,7 +292,7 @@
 
   const theme = $('theme'), systemDark = matchMedia('(prefers-color-scheme: dark)');
   const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches;
-  const labelTheme = () => theme.setAttribute('aria-label', isDark() ? 'Use light theme' : 'Use dark theme');
+  const labelTheme = () => theme.setAttribute('aria-label', isDark() ? theme.dataset.light : theme.dataset.dark);
   labelTheme();
   theme.hidden = false;
   systemDark.addEventListener('change', labelTheme);

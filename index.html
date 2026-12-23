@@ -1,12 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- Built by build.py from src/page.html and src/lang. Edit those, not this file. -->
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
+  <script>
+    // The plain address has no language of its own, so it goes to the visitor's. Without scripts it stays in English.
+    (function (root) {
+      function pickLanguage() {
+        var known = ["en", "zh", "hi", "es", "ar", "fr", "bn", "pt", "id", "ur"], saved;
+        try { saved = localStorage.getItem('language'); } catch (e) { /* Storage can be blocked. */ }
+        if (known.indexOf(saved) >= 0) return saved;
+        var wanted = navigator.languages || [navigator.language || 'en'];
+        for (var i = 0; i < wanted.length; i++) {
+          var code = wanted[i].toLowerCase().split('-')[0];
+          if (known.indexOf(code) >= 0) return code;
+        }
+        return 'en';
+      }
+      root.style.visibility = 'hidden';
+      setTimeout(function () { root.style.visibility = ''; }, 2000); // Only seen if the next page never comes.
+      location.replace('/' + pickLanguage() + location.search + location.hash);
+    })(document.documentElement);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Jordan L. Araujo Jr. | Mobile engineer, Android and iOS</title>
   <meta name="description" content="Senior mobile engineer in Calgary, Canada. I build Android and iOS apps, currently ServiceTitan Field, and previously Instacart, Neo Financial and Remitbee.">
   <meta name="author" content="Jordan Lira de Araujo Junior">
   <link rel="canonical" href="https://www.araujojordan.com/">
+  <link rel="alternate" hreflang="en" href="https://www.araujojordan.com/en">
+  <link rel="alternate" hreflang="zh" href="https://www.araujojordan.com/zh">
+  <link rel="alternate" hreflang="hi" href="https://www.araujojordan.com/hi">
+  <link rel="alternate" hreflang="es" href="https://www.araujojordan.com/es">
+  <link rel="alternate" hreflang="ar" href="https://www.araujojordan.com/ar">
+  <link rel="alternate" hreflang="fr" href="https://www.araujojordan.com/fr">
+  <link rel="alternate" hreflang="bn" href="https://www.araujojordan.com/bn">
+  <link rel="alternate" hreflang="pt" href="https://www.araujojordan.com/pt">
+  <link rel="alternate" hreflang="id" href="https://www.araujojordan.com/id">
+  <link rel="alternate" hreflang="ur" href="https://www.araujojordan.com/ur">
+  <link rel="alternate" hreflang="x-default" href="https://www.araujojordan.com/">
   <link rel="icon" href="favicon.ico">
   <meta name="theme-color" content="#F2F7F8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0C2129" media="(prefers-color-scheme: dark)">
@@ -19,6 +50,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="I build mobile apps for Android and iOS, beside a phone listing the apps Jordan has worked on">
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Jordan L. Araujo Jr.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@araujo_jordan">
@@ -69,6 +101,7 @@
     <symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c.6-4 3.600-6 7.500-6s6.900 2 7.500 6"/></symbol>
     <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.600 2.400 3.700 5.200 3.700 8.500s-1.100 6.100-3.700 8.500c-2.600-2.400-3.700-5.200-3.700-8.500s1.100-6.100 3.700-8.500z"/></symbol>
     <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
   </svg>
 
@@ -76,22 +109,35 @@
   <svg class="defs" width="0" height="0" aria-hidden="true"><clipPath id="portrait-clip" clipPathUnits="objectBoundingBox"><path id="portrait-shape" transform="translate(.5 .5) scale(.00512)" d="M-90 0a90 90 0 1 0 180 0a90 90 0 1 0 -180 0Z"/></clipPath></svg>
 
   <header class="bar">
-    <a class="bar-name" href="#top">Jordan <span class="wide-only">L. </span>Araujo<span class="wide-only"> Jr.</span></a>
+    <a class="bar-name" href="#top">Jordan <span class="wide-only">L. </span><span class="bar-surname">Araujo</span><span class="wide-only"> Jr.</span></a>
     <nav class="bar-links" aria-label="Main">
       <a class="wide-only" href="#apps">Apps</a>
       <a class="wide-only" href="#open-source">Open source</a>
       <a class="wide-only" href="#websites">Websites</a>
       <a href="https://docs.google.com/document/d/15TzIqkxX9N1hWjzkD8NoKhykeGha4EuLUBucg-foQ9U/edit?usp=sharing">Résumé</a>
       <a href="#contact">Contact</a>
-      <button type="button" class="theme" id="theme" aria-label="Use dark theme" hidden><svg class="icon" aria-hidden="true"><use href="#i-theme"/></svg></button>
+      <details class="lang" id="lang">
+        <summary aria-label="Language: English"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></summary>
+        <ul>
+          <li><a href="/en" lang="en" hreflang="en" aria-current="page">English</a></li>
+          <li><a href="/zh" lang="zh-Hans" hreflang="zh">中文</a></li>
+          <li><a href="/hi" lang="hi" hreflang="hi">हिन्दी</a></li>
+          <li><a href="/es" lang="es" hreflang="es">Español</a></li>
+          <li><a href="/ar" lang="ar" hreflang="ar">العربية</a></li>
+          <li><a href="/fr" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="/bn" lang="bn" hreflang="bn">বাংলা</a></li>
+          <li><a href="/pt" lang="pt-BR" hreflang="pt">Português</a></li>
+          <li><a href="/id" lang="id" hreflang="id">Bahasa Indonesia</a></li>
+          <li><a href="/ur" lang="ur" hreflang="ur">اردو</a></li>
+        </ul>
+      </details>
+      <button type="button" class="theme" id="theme" aria-label="Use dark theme" data-dark="Use dark theme" data-light="Use light theme" hidden><svg class="icon" aria-hidden="true"><use href="#i-theme"/></svg></button>
     </nav>
   </header>
 
   <main id="main" tabindex="-1">
     <div class="opening">
-    <h1 class="claim">I build mobile apps for
-      <span class="platforms" id="platforms"><span class="thumb" aria-hidden="true"></span><button type="button" class="word" data-set="android" aria-pressed="false">Android</button> and <button type="button" class="word" data-set="ios" aria-pressed="false">iOS</button>.</span>
-    </h1>
+    <h1 class="claim">I build mobile apps for <span class="platforms" id="platforms"><span class="thumb" aria-hidden="true"></span><button type="button" class="word" data-set="android" aria-pressed="false">Android</button> and <button type="button" class="word" data-set="ios" aria-pressed="false">iOS</button>.</span></h1>
 
     <section class="stage" aria-label="My portfolio as a phone app">
       <svg class="shape" viewBox="-100 -100 200 200" aria-hidden="true"><path id="shape"/></svg>
@@ -111,25 +157,25 @@
               <h2 class="title swap">Work</h2>
               <ul class="list">
                 <li><button type="button" class="row" data-open="servicetitan">
-                  <img src="images/apps/servicetitan.jpg" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">ServiceTitan Field</span><span class="row-sub">For service technicians</span></span><span class="row-end swap">Now</span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                  <img src="images/apps/servicetitan.webp" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">ServiceTitan Field</span><span class="row-sub">For service technicians</span></span><span class="row-end swap">Now</span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
                 </button></li>
                 <li><button type="button" class="row" data-open="instacart">
-                  <img src="images/apps/instacart.jpg" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">Instacart</span><span class="row-sub">Grocery delivery</span></span><span class="row-end swap">2025</span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                  <img src="images/apps/instacart.webp" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">Instacart</span><span class="row-sub">Grocery delivery</span></span><span class="row-end swap">2025</span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
                 </button></li>
                 <li><button type="button" class="row" data-open="neo">
-                  <img src="images/apps/neo.jpg" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">Neo Financial</span><span class="row-sub">Banking and investing</span></span><span class="row-end swap">2020–25</span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                  <img src="images/apps/neo.webp" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">Neo Financial</span><span class="row-sub">Banking and investing</span></span><span class="row-end swap"><bdi dir="ltr">2020–25</bdi></span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
                 </button></li>
                 <li><button type="button" class="row" data-open="remitbee">
-                  <img src="images/apps/remitbee.jpg" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">Remitbee</span><span class="row-sub">Money transfers</span></span><span class="row-end swap">2019–20</span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                  <img src="images/apps/remitbee.webp" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">Remitbee</span><span class="row-sub">Money transfers</span></span><span class="row-end swap"><bdi dir="ltr">2019–20</bdi></span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
                 </button></li>
                 <li><button type="button" class="row" data-open="portadocs">
-                  <img src="images/apps/portadocs.jpg" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">PortaDocs</span><span class="row-sub">Wallet for diplomas</span></span><span class="row-end swap">2018–19</span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                  <img src="images/apps/portadocs.webp" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">PortaDocs</span><span class="row-sub">Wallet for diplomas</span></span><span class="row-end swap"><bdi dir="ltr">2018–19</bdi></span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
                 </button></li>
                 <li><button type="button" class="row" data-open="culturi">
-                  <img src="images/apps/culturi.jpg" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">Culturi</span><span class="row-sub">Culture app for Rio 2016</span></span><span class="row-end swap">2016</span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                  <img src="images/apps/culturi.webp" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">Culturi</span><span class="row-sub">Culture app for Rio 2016</span></span><span class="row-end swap">2016</span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
                 </button></li>
                 <li><button type="button" class="row" data-open="groce">
-                  <img src="images/apps/groce.jpg" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">Groce</span><span class="row-sub">My shared grocery list</span></span><span class="row-end swap"><abbr title="Work in progress">WIP</abbr></span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                  <img src="images/apps/groce.webp" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">Groce</span><span class="row-sub">My shared grocery list</span></span><span class="row-end swap"><abbr title="Work in progress">WIP</abbr></span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
                 </button></li>
               </ul>
             </div>
@@ -156,7 +202,7 @@
             <div class="panel" role="tabpanel" id="panel-about" aria-labelledby="tab-about" hidden>
               <h2 class="title swap">About</h2>
               <div class="about">
-                <img src="images/instagram/calgary-bike.jpg" alt="My bike beside a bench, with a lake and a wide blue sky behind it" width="640" height="640" loading="lazy">
+                <img src="images/instagram/calgary-bike.webp" alt="My bike beside a bench, with a lake and a wide blue sky behind it" width="640" height="640" loading="lazy">
                 <p class="swap">Brazilian roots, home in Calgary. Away from the keyboard I’m usually cycling, or in the Rockies with my wife.</p>
                 <a class="action swap" href="https://www.linkedin.com/in/araujojordan/">Say hello on LinkedIn</a>
               </div>
@@ -234,25 +280,25 @@
       <h2 id="apps-title">Other apps I’ve worked on</h2>
       <ul class="apps">
         <li class="app-row">
-          <img class="app-icon" src="images/apps/instacart.jpg" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <img class="app-icon" src="images/apps/instacart.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
           <div class="app-name"><h3>Instacart</h3><p>Android engineer, contract</p></div>
           <div class="app-text"><p>I built features for the customer app in Kotlin and Compose, including Family Cart and cart management. <a href="https://play.google.com/store/apps/details?id=com.instacart.client">See Instacart on Google Play</a></p></div>
           <p class="app-years">2025</p>
         </li>
         <li class="app-row">
-          <img class="app-icon" src="images/apps/neo.jpg" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <img class="app-icon" src="images/apps/neo.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
           <div class="app-name"><h3>Neo Financial</h3><p>Senior Android developer</p></div>
           <div class="app-text"><p>I led the investing experience on Android and drew its charts on a native Canvas. I also cut build times by splitting the app into modules, and mentored junior developers. <a href="https://play.google.com/store/apps/details?id=com.neofinancial.neo">See Neo on Google Play</a></p></div>
           <p class="app-years">2020 to 2025</p>
         </li>
         <li class="app-row">
-          <img class="app-icon" src="images/apps/remitbee.jpg" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <img class="app-icon" src="images/apps/remitbee.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
           <div class="app-name"><h3>Remitbee</h3><p>Lead Android developer</p></div>
           <div class="app-text"><p>I rebuilt the money transfer app’s architecture in Kotlin, added fingerprint sign-in and two-step checks, and led the Android team through its Google Play launch. <a href="https://play.google.com/store/apps/details?id=com.remitbee.app.app">See Remitbee on Google Play</a></p></div>
           <p class="app-years">2019 to 2020</p>
         </li>
         <li class="app-row">
-          <img class="app-icon" src="images/apps/portadocs.jpg" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <img class="app-icon" src="images/apps/portadocs.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
           <div class="app-name"><h3>PortaDocs</h3><p>React Native developer, LAViD</p></div>
           <div class="app-text"><p>A wallet for diplomas and ID documents, built at a university lab for Brazil’s education and research network. A blockchain record showed a diploma was real, and a QR code shared it. It never reached the stores.</p>
             <a class="porta" href="https://dribbble.com/shots/6200277-Porta-Docs"><img src="images/portadocs.webp" srcset="images/portadocs.webp 800w, images/portadocs-lg.webp 1600w" sizes="(max-width: 760px) 92vw, 48vw" alt="Screens from PortaDocs: signing up, a list of diplomas, one diploma marked as valid, and a QR code to share it" width="1600" height="1000" loading="lazy" decoding="async"></a>
@@ -260,13 +306,13 @@
           <p class="app-years">2018 to 2019</p>
         </li>
         <li class="app-row">
-          <img class="app-icon" src="images/apps/culturi.jpg" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <img class="app-icon" src="images/apps/culturi.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
           <div class="app-name"><h3>Culturi</h3><p>Android team lead, LAViD</p></div>
           <div class="app-text"><p>An official culture app for the Rio 2016 Olympics, made in three months for Brazil’s ministries of education and culture. It followed the torch relay on a map and had QR codes to find and scan. <a href="https://www.youtube.com/watch?v=wNpkkGpx90M">Watch the Culturi video</a></p></div>
           <p class="app-years">2015 to 2016</p>
         </li>
         <li class="app-row">
-          <img class="app-icon" src="images/apps/groce.jpg" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <img class="app-icon" src="images/apps/groce.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
           <div class="app-name"><h3>Groce</h3><p>My own app</p></div>
           <div class="app-text"><p>A grocery list for Android and iOS that a household fills in and checks off together. It isn’t in the stores yet.</p></div>
           <p class="app-years">In progress</p>
@@ -316,12 +362,12 @@
     </section>
 
     <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <img class="portrait" src="images/instagram/rockies-lake.jpg" alt="Jordan at a picnic table beside a lake in the Canadian Rockies" width="640" height="640" loading="lazy" decoding="async">
+      <img class="portrait" src="images/instagram/rockies-lake.webp" alt="Jordan at a picnic table beside a lake in the Canadian Rockies" width="640" height="640" loading="lazy" decoding="async">
       <div class="contact-text">
         <h2 id="contact-title">Say hello</h2>
         <p class="lead">I’m from Brazil and live in Calgary with my wife. I studied computer science at the Federal University of Paraíba, was a Google Student Ambassador there, and taught an Android course. Away from the keyboard I’m usually cycling or in the Rockies.</p>
         <p class="lead">If you want to talk about Android, iOS or a website, write to me.</p>
-        <p class="mail"><a href="mailto:jordanjr.92@gmail.com">jordanjr.92@gmail.com</a><button type="button" class="copy" id="copy" hidden>Copy address</button></p>
+        <p class="mail"><a href="mailto:jordanjr.92@gmail.com">jordanjr.92@gmail.com</a><button type="button" class="copy" id="copy" data-copied="Copied" data-failed="Couldn’t copy" hidden>Copy address</button></p>
       </div>
     </section>
   </main>
@@ -338,38 +384,38 @@
   </footer>
 
   <template id="d-servicetitan">
-    <header><img src="images/apps/servicetitan.jpg" alt="" width="52" height="52"><div><h3 id="sheet-name">ServiceTitan Field</h3><p>Senior mobile engineer, since 2026</p></div></header>
+    <header><img src="images/apps/servicetitan.webp" alt="" width="52" height="52"><div><h3 id="sheet-name">ServiceTitan Field</h3><p>Senior mobile engineer, since 2026</p></div></header>
     <p>The app service technicians take to every job. I’ve worked on its calendar, timekeeping and estimates, and shipped an estimates feature on both platforms.</p>
     <a class="action only-android" href="https://play.google.com/store/apps/details?id=com.servicetitan.work">See it on Google Play</a>
     <a class="action only-ios" href="https://apps.apple.com/us/app/servicetitan-field/id1629928933">See it on the App Store</a>
   </template>
   <template id="d-instacart">
-    <header><img src="images/apps/instacart.jpg" alt="" width="52" height="52"><div><h3 id="sheet-name">Instacart</h3><p>Android engineer, contract, 2025</p></div></header>
+    <header><img src="images/apps/instacart.webp" alt="" width="52" height="52"><div><h3 id="sheet-name">Instacart</h3><p>Android engineer, contract, 2025</p></div></header>
     <p>I built Android features for the customer app in Kotlin and Compose, including Family Cart and cart management.</p>
     <a class="action" href="https://play.google.com/store/apps/details?id=com.instacart.client">See it on Google Play</a>
   </template>
   <template id="d-neo">
-    <header><img src="images/apps/neo.jpg" alt="" width="52" height="52"><div><h3 id="sheet-name">Neo Financial</h3><p>Senior Android developer, 2020 to 2025</p></div></header>
+    <header><img src="images/apps/neo.webp" alt="" width="52" height="52"><div><h3 id="sheet-name">Neo Financial</h3><p>Senior Android developer, 2020 to 2025</p></div></header>
     <p>I led the investing experience on Android, with charts drawn on a native Canvas. I also mentored junior developers.</p>
     <a class="action" href="https://play.google.com/store/apps/details?id=com.neofinancial.neo">See it on Google Play</a>
   </template>
   <template id="d-remitbee">
-    <header><img src="images/apps/remitbee.jpg" alt="" width="52" height="52"><div><h3 id="sheet-name">Remitbee</h3><p>Lead Android developer, 2019 to 2020</p></div></header>
+    <header><img src="images/apps/remitbee.webp" alt="" width="52" height="52"><div><h3 id="sheet-name">Remitbee</h3><p>Lead Android developer, 2019 to 2020</p></div></header>
     <p>I redesigned the money transfer app’s architecture from scratch in Kotlin, and led the Android team through its Google Play launch.</p>
     <a class="action" href="https://play.google.com/store/apps/details?id=com.remitbee.app.app">See it on Google Play</a>
   </template>
   <template id="d-portadocs">
-    <header><img src="images/apps/portadocs.jpg" alt="" width="52" height="52"><div><h3 id="sheet-name">PortaDocs</h3><p>React Native developer, 2018 to 2019</p></div></header>
+    <header><img src="images/apps/portadocs.webp" alt="" width="52" height="52"><div><h3 id="sheet-name">PortaDocs</h3><p>React Native developer, 2018 to 2019</p></div></header>
     <p>A wallet for diplomas and ID documents, built at a university lab in Brazil. It never reached the stores.</p>
     <a class="action" href="https://dribbble.com/shots/6200277-Porta-Docs">See the design on Dribbble</a>
   </template>
   <template id="d-culturi">
-    <header><img src="images/apps/culturi.jpg" alt="" width="52" height="52"><div><h3 id="sheet-name">Culturi</h3><p>Android team lead, 2015 to 2016</p></div></header>
+    <header><img src="images/apps/culturi.webp" alt="" width="52" height="52"><div><h3 id="sheet-name">Culturi</h3><p>Android team lead, 2015 to 2016</p></div></header>
     <p>An official app for culture around the Rio 2016 Olympics, made for Brazil’s ministries of education and culture. I led the Android team that built it in three months.</p>
     <a class="action" href="https://www.youtube.com/watch?v=wNpkkGpx90M">Watch the video</a>
   </template>
   <template id="d-groce">
-    <header><img src="images/apps/groce.jpg" alt="" width="52" height="52"><div><h3 id="sheet-name">Groce</h3><p>My own app, work in progress</p></div></header>
+    <header><img src="images/apps/groce.webp" alt="" width="52" height="52"><div><h3 id="sheet-name">Groce</h3><p>My own app, work in progress</p></div></header>
     <p>A grocery list for Android and iOS that a household fills in and checks off together. It isn’t in the stores yet.</p>
   </template>
   <template id="d-excuseme">

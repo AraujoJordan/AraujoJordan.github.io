@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!-- Built by build.py from src/404.html and src/lang. Edit those, not this file. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found | Jordan L. Araujo Jr.</title>
+  <meta name="robots" content="noindex">
+  <script>
+    (function () {
+      // Groce invite links look like /groce/join/LIST_ID, which GitHub Pages answers with this file.
+      var invite = location.pathname.match(/^\/groce\/join\/([a-zA-Z0-9_-]+)\/?$/);
+      if (invite) location.replace('/groce/join/?listId=' + invite[1]);
+      // /pt/ and /PT mean /pt.
+      var typed = location.pathname.match(/^\/([a-z]{2})\/?$/i);
+      if (typed && typed[1].toLowerCase() in strings() && location.pathname !== '/' + typed[1].toLowerCase()) location.replace('/' + typed[1].toLowerCase() + location.search + location.hash);
+      try {
+        var theme = localStorage.getItem('color-scheme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch (e) { /* Storage can be blocked. The system theme still applies. */ }
+
+      {{!pick}}
+      function strings() { return {{!strings}}; }
+      document.addEventListener('DOMContentLoaded', function () {
+        var code = pickLanguage(), text = strings()[code], parts = text.text.split(/<\/?a>/);
+        document.documentElement.lang = text.lang;
+        document.documentElement.dir = text.dir;
+        document.title = text.title + ' | Jordan L. Araujo Jr.';
+        document.querySelector('h1').textContent = text.heading;
+        var link = document.querySelector('.lead a');
+        link.textContent = parts[1];
+        link.href = '/' + code;
+        link.parentNode.replaceChildren(parts[0], link, parts[2]);
+      });
+    })();
+  </script>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <main class="section missing">
+    <h1>This page isn’t here.</h1>
+    <p class="lead">The link may be old, or the address may have a typo. <a href="/">Go to my portfolio</a></p>
+  </main>
+</body>
+</html>

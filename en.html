@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<!-- Built by build.py from src/page.html and src/lang. Edit those, not this file. -->
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jordan L. Araujo Jr. | Mobile engineer, Android and iOS</title>
+  <meta name="description" content="Senior mobile engineer in Calgary, Canada. I build Android and iOS apps, currently ServiceTitan Field, and previously Instacart, Neo Financial and Remitbee.">
+  <meta name="author" content="Jordan Lira de Araujo Junior">
+  <link rel="canonical" href="https://www.araujojordan.com/en">
+  <link rel="alternate" hreflang="en" href="https://www.araujojordan.com/en">
+  <link rel="alternate" hreflang="zh" href="https://www.araujojordan.com/zh">
+  <link rel="alternate" hreflang="hi" href="https://www.araujojordan.com/hi">
+  <link rel="alternate" hreflang="es" href="https://www.araujojordan.com/es">
+  <link rel="alternate" hreflang="ar" href="https://www.araujojordan.com/ar">
+  <link rel="alternate" hreflang="fr" href="https://www.araujojordan.com/fr">
+  <link rel="alternate" hreflang="bn" href="https://www.araujojordan.com/bn">
+  <link rel="alternate" hreflang="pt" href="https://www.araujojordan.com/pt">
+  <link rel="alternate" hreflang="id" href="https://www.araujojordan.com/id">
+  <link rel="alternate" hreflang="ur" href="https://www.araujojordan.com/ur">
+  <link rel="alternate" hreflang="x-default" href="https://www.araujojordan.com/">
+  <link rel="icon" href="favicon.ico">
+  <meta name="theme-color" content="#F2F7F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C2129" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.araujojordan.com/en">
+  <meta property="og:title" content="Jordan L. Araujo Jr. | Mobile engineer, Android and iOS">
+  <meta property="og:description" content="I build mobile apps for Android and iOS. Switch the phone between the two and look around my work.">
+  <meta property="og:image" content="https://www.araujojordan.com/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="I build mobile apps for Android and iOS, beside a phone listing the apps Jordan has worked on">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Jordan L. Araujo Jr.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@araujo_jordan">
+
+  <script>
+    // Runs before first paint: saved theme, and which platform the visitor is on.
+    // With motion allowed, the phone starts as the other platform and changes to theirs once.
+    (function (root) {
+      try {
+        var theme = localStorage.getItem('color-scheme');
+        if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+      } catch (e) { /* Storage can be blocked. The system theme still applies. */ }
+      var native = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? 'ios' : 'android';
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      root.dataset.native = native;
+      root.dataset.platform = root.dataset.type = still ? native : (native === 'ios' ? 'android' : 'ios');
+    })(document.documentElement);
+  </script>
+  <link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jordan Lira de Araujo Junior",
+    "alternateName": "Jordan Araujo",
+    "jobTitle": "Senior Mobile Engineer",
+    "worksFor": { "@type": "Organization", "name": "ServiceTitan" },
+    "url": "https://www.araujojordan.com/",
+    "address": { "@type": "PostalAddress", "addressLocality": "Calgary", "addressRegion": "AB", "addressCountry": "CA" },
+    "sameAs": [
+      "https://github.com/AraujoJordan",
+      "https://www.linkedin.com/in/araujojordan/",
+      "https://www.instagram.com/araujojordan/",
+      "https://x.com/araujo_jordan"
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <svg hidden>
+    <symbol id="i-work" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7l-5 5 5 5M15.5 7l5 5-5 5"/></symbol>
+    <symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c.6-4 3.600-6 7.500-6s6.900 2 7.500 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.600 2.400 3.700 5.200 3.700 8.500s-1.100 6.100-3.700 8.500c-2.600-2.400-3.700-5.200-3.700-8.500s1.100-6.100 3.700-8.500z"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+  </svg>
+
+  <!-- The same outline as the shape behind the phone, so the portrait changes with the platform too. -->
+  <svg class="defs" width="0" height="0" aria-hidden="true"><clipPath id="portrait-clip" clipPathUnits="objectBoundingBox"><path id="portrait-shape" transform="translate(.5 .5) scale(.00512)" d="M-90 0a90 90 0 1 0 180 0a90 90 0 1 0 -180 0Z"/></clipPath></svg>
+
+  <header class="bar">
+    <a class="bar-name" href="#top">Jordan <span class="wide-only">L. </span><span class="bar-surname">Araujo</span><span class="wide-only"> Jr.</span></a>
+    <nav class="bar-links" aria-label="Main">
+      <a class="wide-only" href="#apps">Apps</a>
+      <a class="wide-only" href="#open-source">Open source</a>
+      <a class="wide-only" href="#websites">Websites</a>
+      <a href="https://docs.google.com/document/d/15TzIqkxX9N1hWjzkD8NoKhykeGha4EuLUBucg-foQ9U/edit?usp=sharing">Résumé</a>
+      <a href="#contact">Contact</a>
+      <details class="lang" id="lang">
+        <summary aria-label="Language: English"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></summary>
+        <ul>
+          <li><a href="/en" lang="en" hreflang="en" aria-current="page">English</a></li>
+          <li><a href="/zh" lang="zh-Hans" hreflang="zh">中文</a></li>
+          <li><a href="/hi" lang="hi" hreflang="hi">हिन्दी</a></li>
+          <li><a href="/es" lang="es" hreflang="es">Español</a></li>
+          <li><a href="/ar" lang="ar" hreflang="ar">العربية</a></li>
+          <li><a href="/fr" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="/bn" lang="bn" hreflang="bn">বাংলা</a></li>
+          <li><a href="/pt" lang="pt-BR" hreflang="pt">Português</a></li>
+          <li><a href="/id" lang="id" hreflang="id">Bahasa Indonesia</a></li>
+          <li><a href="/ur" lang="ur" hreflang="ur">اردو</a></li>
+        </ul>
+      </details>
+      <button type="button" class="theme" id="theme" aria-label="Use dark theme" data-dark="Use dark theme" data-light="Use light theme" hidden><svg class="icon" aria-hidden="true"><use href="#i-theme"/></svg></button>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="opening">
+    <h1 class="claim">I build mobile apps for <span class="platforms" id="platforms"><span class="thumb" aria-hidden="true"></span><button type="button" class="word" data-set="android" aria-pressed="false">Android</button> and <button type="button" class="word" data-set="ios" aria-pressed="false">iOS</button>.</span></h1>
+
+    <section class="stage" aria-label="My portfolio as a phone app">
+      <svg class="shape" viewBox="-100 -100 200 200" aria-hidden="true"><path id="shape"/></svg>
+      <div class="phone">
+        <div class="screen native" id="screen">
+          <div class="status" aria-hidden="true">
+            <span class="time swap" id="time">9:41</span>
+            <span class="camera"></span>
+            <span class="sys swap">
+              <svg class="on-android" viewBox="0 0 52 16"><path d="M9 13.500L1.500 5.200a11 11 0 0 1 15 0z"/><path d="M33 2.500v11H22z"/><path d="M40.500 3.500h2v-1h3v1h2v10h-7z"/></svg>
+              <svg class="on-ios" viewBox="0 0 68 16"><rect x="0" y="9.500" width="3" height="4" rx="1"/><rect x="4.700" y="7.500" width="3" height="6" rx="1"/><rect x="9.400" y="5" width="3" height="8.500" rx="1"/><rect x="14.100" y="2.500" width="3" height="11" rx="1"/><path d="M29 13.500l-2.200-2.300a3.200 3.200 0 0 1 4.400 0zM24.800 9.200a6 6 0 0 1 8.400 0l-1.200 1.300a4.300 4.300 0 0 0-6 0zM22.500 6.800a9.300 9.300 0 0 1 13 0l-1.200 1.300a7.500 7.500 0 0 0-10.600 0z"/><rect x="41.500" y="3" width="22" height="10.500" rx="3.300" fill="none" stroke="currentColor" opacity=".45"/><rect x="43" y="4.500" width="17" height="7.500" rx="2"/><path d="M65 6.500c1.400.4 1.400 3.100 0 3.500z" opacity=".5"/></svg>
+            </span>
+          </div>
+
+          <div class="app" id="app">
+            <div class="panel" role="tabpanel" id="panel-work" aria-labelledby="tab-work">
+              <h2 class="title swap">Work</h2>
+              <ul class="list">
+                <li><button type="button" class="row" data-open="servicetitan">
+                  <img src="images/apps/servicetitan.webp" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">ServiceTitan Field</span><span class="row-sub">For service technicians</span></span><span class="row-end swap">Now</span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                </button></li>
+                <li><button type="button" class="row" data-open="instacart">
+                  <img src="images/apps/instacart.webp" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">Instacart</span><span class="row-sub">Grocery delivery</span></span><span class="row-end swap">2025</span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                </button></li>
+                <li><button type="button" class="row" data-open="neo">
+                  <img src="images/apps/neo.webp" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">Neo Financial</span><span class="row-sub">Banking and investing</span></span><span class="row-end swap"><bdi dir="ltr">2020–25</bdi></span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                </button></li>
+                <li><button type="button" class="row" data-open="remitbee">
+                  <img src="images/apps/remitbee.webp" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">Remitbee</span><span class="row-sub">Money transfers</span></span><span class="row-end swap"><bdi dir="ltr">2019–20</bdi></span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                </button></li>
+                <li><button type="button" class="row" data-open="portadocs">
+                  <img src="images/apps/portadocs.webp" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">PortaDocs</span><span class="row-sub">Wallet for diplomas</span></span><span class="row-end swap"><bdi dir="ltr">2018–19</bdi></span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                </button></li>
+                <li><button type="button" class="row" data-open="culturi">
+                  <img src="images/apps/culturi.webp" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">Culturi</span><span class="row-sub">Culture app for Rio 2016</span></span><span class="row-end swap">2016</span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                </button></li>
+                <li><button type="button" class="row" data-open="groce">
+                  <img src="images/apps/groce.webp" alt="" width="40" height="40"><span class="row-text swap"><span class="row-name">Groce</span><span class="row-sub">My shared grocery list</span></span><span class="row-end swap"><abbr title="Work in progress">WIP</abbr></span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                </button></li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-code" aria-labelledby="tab-code" hidden>
+              <h2 class="title swap">Open source</h2>
+              <ul class="list">
+                <li><button type="button" class="row" data-open="excuseme">
+                  <span class="row-text swap"><span class="row-name">ExcuseMe</span><span class="row-sub">Android permission requests</span></span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                </button></li>
+                <li><button type="button" class="row" data-open="reflow">
+                  <span class="row-text swap"><span class="row-name">Reflow</span><span class="row-sub">Data loading for Kotlin Multiplatform</span></span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                </button></li>
+                <li><button type="button" class="row" data-open="medusa">
+                  <span class="row-text swap"><span class="row-name">Medusa</span><span class="row-sub">Screenshot tests for Compose</span></span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                </button></li>
+                <li><button type="button" class="row" data-open="kobaia">
+                  <span class="row-text swap"><span class="row-name">Kobaia</span><span class="row-sub">Android UI tests that wait</span></span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                </button></li>
+                <li><button type="button" class="row" data-open="jema">
+                  <span class="row-text swap"><span class="row-name">jema</span><span class="row-sub">A small model that runs on a Mac</span></span><svg class="icon chevron" aria-hidden="true"><use href="#i-next"/></svg>
+                </button></li>
+              </ul>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-about" aria-labelledby="tab-about" hidden>
+              <h2 class="title swap">About</h2>
+              <div class="about">
+                <img src="images/instagram/calgary-bike.webp" alt="My bike beside a bench, with a lake and a wide blue sky behind it" width="640" height="640" loading="lazy">
+                <p class="swap">Brazilian roots, home in Calgary. Away from the keyboard I’m usually cycling, or in the Rockies with my wife.</p>
+                <a class="action swap" href="https://www.linkedin.com/in/araujojordan/">Say hello on LinkedIn</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabs" id="tabs" role="tablist" aria-label="Portfolio app">
+            <span class="tab-mark" id="tab-mark" aria-hidden="true"><span></span></span>
+            <button type="button" class="tab" role="tab" id="tab-work" aria-controls="panel-work" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-work"/></svg><span class="swap">Work</span></button>
+            <button type="button" class="tab" role="tab" id="tab-code" aria-controls="panel-code" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span class="swap">Code</span></button>
+            <button type="button" class="tab" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-about"/></svg><span class="swap">About</span></button>
+          </div>
+
+          <div class="scrim" id="scrim"></div>
+          <div class="sheet" id="sheet" role="dialog" aria-labelledby="sheet-name" inert>
+            <button type="button" class="handle" id="handle" aria-label="Close details"></button>
+            <button type="button" class="x" id="sheet-x" aria-label="Close details"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+            <div class="sheet-body swap" id="sheet-body"></div>
+          </div>
+          <span class="home" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="bio">
+      <p>I’m Jordan, a senior mobile engineer in Calgary. After more than ten years in mobile, mostly on Android, I now ship iOS in Swift too. At ServiceTitan I work on the app that plumbers, electricians, HVAC technicians, landscapers, roofers and other trades take to every job. I also build <a href="#websites">websites</a> for nonprofits and small businesses.</p>
+      <p class="hint">The phone is my portfolio. Pick Android or iOS and it switches.</p>
+    </div>
+    </div>
+
+    <section class="section" id="servicetitan" aria-labelledby="now-title">
+      <h2 id="now-title">I work on ServiceTitan Field.</h2>
+      <p class="lead">It’s the app people in the trades use to see their jobs, track their time and write estimates. So far I’ve shipped hundreds of pull requests there.</p>
+      <ul class="areas">
+        <li><img src="images/servicetitan/calendar.webp" alt="A day in the ServiceTitan Field calendar, with jobs in different colours beside the hours" width="750" height="750" loading="lazy" decoding="async"><h3>Calendar</h3><p>A month view, new events, and dragging to reschedule.</p></li>
+        <li><img src="images/servicetitan/timekeeping.webp" alt="The ServiceTitan Field time screen, clocked in and working on a job" width="750" height="750" loading="lazy" decoding="async"><h3>Timekeeping</h3><p>Clocking in and out, and meal breaks.</p></li>
+        <li><img src="images/servicetitan/estimates.webp" alt="An estimate in ServiceTitan Field, with a photo and a description of the work" width="750" height="750" loading="lazy" decoding="async"><h3>Estimates</h3><p>Discounts and price edits.</p></li>
+      </ul>
+
+      <div class="both">
+        <div class="both-text">
+          <h3>One feature, built twice</h3>
+          <p>I built an estimates feature for Android in Kotlin and for iOS in Swift.</p>
+        </div>
+        <div class="both-gains">
+          <h3>A faster, smaller Android app</h3>
+          <dl class="gains">
+            <div><dt>faster home screen</dt><dd>28%</dd></div>
+            <div><dt>less data to load it</dt><dd>88%</dd></div>
+            <div><dt>faster to open</dt><dd>7%</dd></div>
+            <div><dt>smaller code</dt><dd>21%</dd></div>
+          </dl>
+          <p>The job details screen loads faster too.</p>
+        </div>
+        <figure class="pair">
+          <div><img src="images/servicetitan/android.webp" alt="A job’s invoice in ServiceTitan Field on Android" width="720" height="1242" loading="lazy" decoding="async"><p>An invoice on Android</p></div>
+          <div><img src="images/servicetitan/ios.webp" alt="The same invoice in ServiceTitan Field on iOS" width="720" height="1242" loading="lazy" decoding="async"><p>The same one on iOS</p></div>
+        </figure>
+      </div>
+      <p class="credit">Screenshots from ServiceTitan’s store listings and help pages.</p>
+    </section>
+
+    <section class="section" id="ai" aria-labelledby="ai-title">
+      <h2 id="ai-title">What I’m building with AI</h2>
+      <div class="ai">
+        <img src="images/medusa.webp" alt="The light and dark screenshots Medusa made from one app preview" width="1006" height="464" loading="lazy" decoding="async">
+        <ul>
+          <li><h3><a href="https://github.com/AraujoJordan/medusa">Medusa</a></h3><p>It turns an app’s previews into screenshot tests.</p></li>
+          <li><h3><a href="https://github.com/AraujoJordan/jema">jema</a></h3><p>A small model on my Mac that answers yes or no questions.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="apps" aria-labelledby="apps-title">
+      <h2 id="apps-title">Other apps I’ve worked on</h2>
+      <ul class="apps">
+        <li class="app-row">
+          <img class="app-icon" src="images/apps/instacart.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <div class="app-name"><h3>Instacart</h3><p>Android engineer, contract</p></div>
+          <div class="app-text"><p>I built features for the customer app in Kotlin and Compose, including Family Cart and cart management. <a href="https://play.google.com/store/apps/details?id=com.instacart.client">See Instacart on Google Play</a></p></div>
+          <p class="app-years">2025</p>
+        </li>
+        <li class="app-row">
+          <img class="app-icon" src="images/apps/neo.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <div class="app-name"><h3>Neo Financial</h3><p>Senior Android developer</p></div>
+          <div class="app-text"><p>I led the investing experience on Android and drew its charts on a native Canvas. I also cut build times by splitting the app into modules, and mentored junior developers. <a href="https://play.google.com/store/apps/details?id=com.neofinancial.neo">See Neo on Google Play</a></p></div>
+          <p class="app-years">2020 to 2025</p>
+        </li>
+        <li class="app-row">
+          <img class="app-icon" src="images/apps/remitbee.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <div class="app-name"><h3>Remitbee</h3><p>Lead Android developer</p></div>
+          <div class="app-text"><p>I rebuilt the money transfer app’s architecture in Kotlin, added fingerprint sign-in and two-step checks, and led the Android team through its Google Play launch. <a href="https://play.google.com/store/apps/details?id=com.remitbee.app.app">See Remitbee on Google Play</a></p></div>
+          <p class="app-years">2019 to 2020</p>
+        </li>
+        <li class="app-row">
+          <img class="app-icon" src="images/apps/portadocs.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <div class="app-name"><h3>PortaDocs</h3><p>React Native developer, LAViD</p></div>
+          <div class="app-text"><p>A wallet for diplomas and ID documents, built at a university lab for Brazil’s education and research network. A blockchain record showed a diploma was real, and a QR code shared it. It never reached the stores.</p>
+            <a class="porta" href="https://dribbble.com/shots/6200277-Porta-Docs"><img src="images/portadocs.webp" srcset="images/portadocs.webp 800w, images/portadocs-lg.webp 1600w" sizes="(max-width: 760px) 92vw, 48vw" alt="Screens from PortaDocs: signing up, a list of diplomas, one diploma marked as valid, and a QR code to share it" width="1600" height="1000" loading="lazy" decoding="async"></a>
+            <p class="credit">Interface design by <a href="https://dribbble.com/shots/6200277-Porta-Docs">Lucas on Dribbble</a>.</p></div>
+          <p class="app-years">2018 to 2019</p>
+        </li>
+        <li class="app-row">
+          <img class="app-icon" src="images/apps/culturi.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <div class="app-name"><h3>Culturi</h3><p>Android team lead, LAViD</p></div>
+          <div class="app-text"><p>An official culture app for the Rio 2016 Olympics, made in three months for Brazil’s ministries of education and culture. It followed the torch relay on a map and had QR codes to find and scan. <a href="https://www.youtube.com/watch?v=wNpkkGpx90M">Watch the Culturi video</a></p></div>
+          <p class="app-years">2015 to 2016</p>
+        </li>
+        <li class="app-row">
+          <img class="app-icon" src="images/apps/groce.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <div class="app-name"><h3>Groce</h3><p>My own app</p></div>
+          <div class="app-text"><p>A grocery list for Android and iOS that a household fills in and checks off together. It isn’t in the stores yet.</p></div>
+          <p class="app-years">In progress</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="band" id="open-source" aria-labelledby="source-title">
+      <div class="band-in">
+        <h2 id="source-title">Tools I share</h2>
+        <p class="lead">Small libraries and tools, all open source.</p>
+        <ul class="libs">
+          <li><h3><a href="https://github.com/AraujoJordan/ExcuseMe">ExcuseMe</a></h3><p>Asks for an Android permission in one polite line.</p><code>ExcuseMe.couldYouGive(this)<wbr>.permissionFor(CAMERA)</code></li>
+          <li><h3><a href="https://github.com/AraujoJordan/Reflow">Reflow</a></h3><p>Loads, retries and caches data in Kotlin Multiplatform apps built with Compose.</p><code>val data = reflow { api.fetchData() }</code></li>
+          <li><h3><a href="https://github.com/AraujoJordan/Kobaia">Kobaia</a></h3><p>Android UI tests that wait for things to appear, in both Views and Compose.</p><code>clickTag("loginButton")</code></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="websites" aria-labelledby="websites-title">
+      <h2 id="websites-title">I build websites too.</h2>
+      <p class="lead">They’re for nonprofits and small businesses, and all three run in three languages or more.</p>
+
+      <div class="sites">
+        <a class="site site-lead" href="https://jesusama.org/" aria-labelledby="site-jesusama">
+          <span class="site-views">
+            <img class="wide-view" src="images/sites/jesusama.webp" srcset="images/sites/jesusama.webp 1080w, images/sites/jesusama-lg.webp 2160w" sizes="(max-width: 1376px) 92vw, 1376px" alt="JesusAMA home page on a computer, with the headline Advancing the Gospel. Serving the Sent. Changing Lives." width="1440" height="860" loading="lazy" decoding="async">
+            <img class="phone-view" src="images/sites/jesusama-phone.webp" alt="The same page on a phone" width="390" height="780" loading="lazy" decoding="async">
+          </span>
+          <h3 id="site-jesusama">JesusAMA</h3>
+          <p>A nonprofit’s website, where people can follow its work with families and find ways to help. It runs in eight languages, including Urdu.</p>
+          <span class="site-link">jesusama.org</span>
+        </a>
+        <a class="site" href="https://americantileinnovation.com/" aria-labelledby="site-tile">
+          <span class="site-views"><img class="wide-view" src="images/sites/americantile.webp" srcset="images/sites/americantile.webp 864w, images/sites/americantile-lg.webp 1440w" sizes="(max-width: 760px) 92vw, 54vw" alt="American Tile Innovation home page, with four diamond tiles above the company name" width="1440" height="900" loading="lazy" decoding="async"></span>
+          <h3 id="site-tile">American Tile Innovation</h3>
+          <p>A tile contractor in Charleston. Customers can see the craftsmanship and get in touch in English, Spanish or Portuguese.</p>
+          <span class="site-link">americantileinnovation.com</span>
+        </a>
+        <a class="site" href="https://sunshinepromo.shop/" aria-labelledby="site-sunshine">
+          <span class="site-views"><img class="wide-view" src="images/sites/sunshinepromo.webp" srcset="images/sites/sunshinepromo.webp 864w, images/sites/sunshinepromo-lg.webp 1440w" sizes="(max-width: 760px) 92vw, 38vw" alt="SunshinePromo home page, with its headline over a video of a knitting machine" width="1440" height="900" loading="lazy" decoding="async"></span>
+          <h3 id="site-sunshine">SunshinePromo</h3>
+          <p>A promotional products studio, with its branded clothing and merchandise up front. In English, Portuguese and Spanish.</p>
+          <span class="site-link">sunshinepromo.shop</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <img class="portrait" src="images/instagram/rockies-lake.webp" alt="Jordan at a picnic table beside a lake in the Canadian Rockies" width="640" height="640" loading="lazy" decoding="async">
+      <div class="contact-text">
+        <h2 id="contact-title">Say hello</h2>
+        <p class="lead">I’m from Brazil and live in Calgary with my wife. I studied computer science at the Federal University of Paraíba, was a Google Student Ambassador there, and taught an Android course. Away from the keyboard I’m usually cycling or in the Rockies.</p>
+        <p class="lead">If you want to talk about Android, iOS or a website, write to me.</p>
+        <p class="mail"><a href="mailto:jordanjr.92@gmail.com">jordanjr.92@gmail.com</a><button type="button" class="copy" id="copy" data-copied="Copied" data-failed="Couldn’t copy" hidden>Copy address</button></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Jordan L. Araujo Jr., Calgary, Canada</p>
+    <nav aria-label="Jordan’s profiles">
+      <a href="https://www.linkedin.com/in/araujojordan/">LinkedIn</a>
+      <a href="https://github.com/AraujoJordan">GitHub</a>
+      <a href="https://www.instagram.com/araujojordan/">Instagram</a>
+      <a href="https://x.com/araujo_jordan">X</a>
+      <a href="#top">Back to top</a>
+    </nav>
+  </footer>
+
+  <template id="d-servicetitan">
+    <header><img src="images/apps/servicetitan.webp" alt="" width="52" height="52"><div><h3 id="sheet-name">ServiceTitan Field</h3><p>Senior mobile engineer, since 2026</p></div></header>
+    <p>The app service technicians take to every job. I’ve worked on its calendar, timekeeping and estimates, and shipped an estimates feature on both platforms.</p>
+    <a class="action only-android" href="https://play.google.com/store/apps/details?id=com.servicetitan.work">See it on Google Play</a>
+    <a class="action only-ios" href="https://apps.apple.com/us/app/servicetitan-field/id1629928933">See it on the App Store</a>
+  </template>
+  <template id="d-instacart">
+    <header><img src="images/apps/instacart.webp" alt="" width="52" height="52"><div><h3 id="sheet-name">Instacart</h3><p>Android engineer, contract, 2025</p></div></header>
+    <p>I built Android features for the customer app in Kotlin and Compose, including Family Cart and cart management.</p>
+    <a class="action" href="https://play.google.com/store/apps/details?id=com.instacart.client">See it on Google Play</a>
+  </template>
+  <template id="d-neo">
+    <header><img src="images/apps/neo.webp" alt="" width="52" height="52"><div><h3 id="sheet-name">Neo Financial</h3><p>Senior Android developer, 2020 to 2025</p></div></header>
+    <p>I led the investing experience on Android, with charts drawn on a native Canvas. I also mentored junior developers.</p>
+    <a class="action" href="https://play.google.com/store/apps/details?id=com.neofinancial.neo">See it on Google Play</a>
+  </template>
+  <template id="d-remitbee">
+    <header><img src="images/apps/remitbee.webp" alt="" width="52" height="52"><div><h3 id="sheet-name">Remitbee</h3><p>Lead Android developer, 2019 to 2020</p></div></header>
+    <p>I redesigned the money transfer app’s architecture from scratch in Kotlin, and led the Android team through its Google Play launch.</p>
+    <a class="action" href="https://play.google.com/store/apps/details?id=com.remitbee.app.app">See it on Google Play</a>
+  </template>
+  <template id="d-portadocs">
+    <header><img src="images/apps/portadocs.webp" alt="" width="52" height="52"><div><h3 id="sheet-name">PortaDocs</h3><p>React Native developer, 2018 to 2019</p></div></header>
+    <p>A wallet for diplomas and ID documents, built at a university lab in Brazil. It never reached the stores.</p>
+    <a class="action" href="https://dribbble.com/shots/6200277-Porta-Docs">See the design on Dribbble</a>
+  </template>
+  <template id="d-culturi">
+    <header><img src="images/apps/culturi.webp" alt="" width="52" height="52"><div><h3 id="sheet-name">Culturi</h3><p>Android team lead, 2015 to 2016</p></div></header>
+    <p>An official app for culture around the Rio 2016 Olympics, made for Brazil’s ministries of education and culture. I led the Android team that built it in three months.</p>
+    <a class="action" href="https://www.youtube.com/watch?v=wNpkkGpx90M">Watch the video</a>
+  </template>
+  <template id="d-groce">
+    <header><img src="images/apps/groce.webp" alt="" width="52" height="52"><div><h3 id="sheet-name">Groce</h3><p>My own app, work in progress</p></div></header>
+    <p>A grocery list for Android and iOS that a household fills in and checks off together. It isn’t in the stores yet.</p>
+  </template>
+  <template id="d-excuseme">
+    <header><div><h3 id="sheet-name">ExcuseMe</h3><p>Kotlin library for Android</p></div></header>
+    <p>A polite, simple way to ask for Android permissions.</p>
+    <a class="action" href="https://github.com/AraujoJordan/ExcuseMe">See the code on GitHub</a>
+  </template>
+  <template id="d-reflow">
+    <header><div><h3 id="sheet-name">Reflow</h3><p>Kotlin Multiplatform library</p></div></header>
+    <p>Loads, retries and caches data in Kotlin Multiplatform apps built with Compose.</p>
+    <a class="action" href="https://github.com/AraujoJordan/Reflow">See the code on GitHub</a>
+  </template>
+  <template id="d-medusa">
+    <header><div><h3 id="sheet-name">Medusa</h3><p>Gradle plugin</p></div></header>
+    <p>Catches visual changes in Jetpack Compose previews with screenshot tests.</p>
+    <a class="action" href="https://github.com/AraujoJordan/medusa">See the code on GitHub</a>
+  </template>
+  <template id="d-kobaia">
+    <header><div><h3 id="sheet-name">Kobaia</h3><p>Android testing library</p></div></header>
+    <p>UI tests that wait for elements to appear, and work with both Views and Compose.</p>
+    <a class="action" href="https://github.com/AraujoJordan/Kobaia">See the code on GitHub</a>
+  </template>
+  <template id="d-jema">
+    <header><div><h3 id="sheet-name">jema</h3><p>Python tool for Apple silicon</p></div></header>
+    <p>Answers yes or no and multiple choice questions with probabilities, using a model that runs on your own Mac.</p>
+    <a class="action" href="https://github.com/AraujoJordan/jema">See the code on GitHub</a>
+  </template>
+</body>
+</html>
