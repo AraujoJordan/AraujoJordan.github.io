@@ -1,28 +1,38 @@
 # araujojordan.github.io
 
-Personal portfolio site for Jordan L. Araujo Jr. — Senior Android Engineer.
+Portfolio of Jordan L. Araujo Jr., mobile engineer for Android and iOS.
 
-Plain HTML + CSS + JS. No build step, no framework.
+Plain HTML, CSS and JavaScript. No build step and no libraries.
 
 ## Structure
 
 ```
-index.html      — all page markup
-styles.css      — all styles
-app.js          — cycling "Industry Focus" text (~15 lines)
-images/         — local copies of all images
-CNAME           — www.araujojordan.com
-.nojekyll       — tells GitHub Pages not to run Jekyll
+index.html      the whole page
+site.css        styles and the spring curves
+site.js         platform switch, phone, theme
+404.html        "not found" page, which also forwards Groce invite links
+fonts/          Mona Sans and Roboto Flex, with their licences
+images/         app icons, website captures, photos and the link preview
+groce/          Groce pages: privacy, terms, join and delete account
+.well-known/    app links for Groce
+CNAME           www.araujojordan.com
+.nojekyll       tells GitHub Pages not to run Jekyll
 ```
 
-## Local preview
+## How the switch works
+
+`data-platform` on `<html>` is `android` or `ios`, and the CSS draws everything from it.
+`data-type` follows about 100 ms later and changes the typeface and status icons.
+The spring values are in `site.css` (`--fast`, `--move`) and in `SPRINGS` in `site.js`. Keep them the same.
+
+## Run it locally
 
 ```
-python3 -m http.server 8000
+python3 -m http.server 8080
 ```
 
-Then open http://localhost:8000.
+Then open http://localhost:8080.
 
-## Deploy
+## Publish
 
-Push to `master`. GitHub Pages serves from branch `master` / root.
+Push to `master`. GitHub Pages serves the root of that branch.

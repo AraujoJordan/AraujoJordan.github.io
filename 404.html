@@ -1,17 +1,28 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found | Jordan L. Araujo Jr.</title>
+  <meta name="robots" content="noindex">
   <script>
-    // GitHub Pages 404 → route /groce/join/LIST_ID to the join page
-    var path = window.location.pathname;
-    var match = path.match(/^\/groce\/join\/([a-zA-Z0-9_-]+)\/?$/);
-    if (match) {
-      window.location.replace('/groce/join/?listId=' + match[1]);
-    } else {
-      window.location.replace('/');
-    }
+    // Groce invite links look like /groce/join/LIST_ID, which GitHub Pages answers with this file.
+    (function () {
+      var invite = location.pathname.match(/^\/groce\/join\/([a-zA-Z0-9_-]+)\/?$/);
+      if (invite) location.replace('/groce/join/?listId=' + invite[1]);
+      try {
+        var theme = localStorage.getItem('color-scheme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch (e) { /* Storage can be blocked. The system theme still applies. */ }
+    })();
   </script>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/site.css">
 </head>
-<body></body>
+<body>
+  <main class="section missing">
+    <h1>This page isn’t here.</h1>
+    <p class="lead">The link may be old, or the address may have a typo. <a href="/">Go to my portfolio</a></p>
+  </main>
+</body>
 </html>
